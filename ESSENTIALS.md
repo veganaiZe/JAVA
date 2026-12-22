@@ -173,6 +173,7 @@ new String(array[, offset, count])
 new String(StringBuffer)
 new String(StringBuilder)
 
+.charAt(int index)       // returns char
 .contains(CharSequence)  // returns boolean; 1.5+
 .endsWith(String)        // returns boolean
 .equals(Object)          // returns boolean
@@ -190,13 +191,20 @@ new String(StringBuilder)
 new StringBuilder([{capacity | CharSequence}])
 
 .append({Object | primitive})  // returns StringBuilder; appends String.valueOf()
+.capacity()                    // returns int
 .charAt(int index)             // returns char
-.delete(int start, int end)    // returns StringBuilder
-.indexOf(String str[, int fromIndex])   // returns int
-.insert(offset, {Object | primitive}})  // returns StringBuilder; inserts String.valueOf()
-.length()    // returns int
-.reverse()   // returns StringBuilder
-.substring(int start[, int endBefore])  // returns String
+.delete(int start, int end)    // returns StringBuilder; removes characters to `end` (exclusive)
+.deleteCharAt(int index)       // returns StringBuilder; doesn't remove an entire supplementary character, determine w/ `Character.charCount(sb.codePointAt(i))`
+.ensureCapacity(int minimum)   // resizes internal array if necessary
+.indexOf(String str[, int fromIndex])     // returns int
+.insert(offset, {Object | primitive}})    // returns StringBuilder; inserts String.valueOf()
+.length()   // returns character count as int
+.replace(int start, int end, String str)  // returns StringBuilder; removes substring from `start` to `end`-1 then inserts entirety of `str`
+.reverse()  // returns StringBuilder; surrogate pairs are treated as single characters
+.setCharAt(int index, char ch)
+.setLength(int length)         // appends null '\u0000' characters when extending
+.substring(int start[, int endBefore])    // returns String
+.trimToSize()  // attempts to reduce buffer size
 ```
 
 
