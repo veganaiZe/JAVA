@@ -205,6 +205,7 @@ new StringBuilder([{capacity | CharSequence}])
 .setCharAt(int index, char ch)
 .setLength(int length)                    // appends null '\u0000' characters when extending
 .substring(int start[, int endBefore])    // returns String
+.toString()    // returns newly allocated String representation; unaffected by subsequent changes
 .trimToSize()  // attempts to reduce buffer size
 ```
 
